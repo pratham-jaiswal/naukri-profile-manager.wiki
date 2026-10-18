@@ -1,5 +1,3 @@
-# Oracle Cloud VM Setup
-
 This guide walks you through creating an Ubuntu virtual machine on Oracle Cloud and connecting to it over SSH. The VM will host Naukri Profile Manager.
 
 ## 1. Create an Oracle Cloud account
