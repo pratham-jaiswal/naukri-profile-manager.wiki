@@ -1,5 +1,3 @@
-# Naukri Profile Manager
-
 Naukri Profile Manager is a self-hosted tool for automating selected Naukri.com profile updates. It combines a Node.js updater, a Python scheduler, and an optional Discord bot.
 
 **Repository:** https://github.com/pratham-jaiswal/naukri-profile-manager
