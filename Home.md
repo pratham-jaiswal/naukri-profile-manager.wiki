@@ -1,51 +1,60 @@
-Naukri Profile Manager is a self-hosted tool for automating selected Naukri.com profile updates. It combines a Node.js updater, a Python scheduler, and an optional Discord bot.
+Naukri Profile Manager updates your Naukri resume headline and resume from a
+computer you control. The recommended deployment is a Linux virtual machine
+(VM). This guide uses Oracle Cloud for its VM screenshots, but the software is
+not tied to Oracle: use another Linux VM if you already have one.
 
 **Repository:** https://github.com/pratham-jaiswal/naukri-profile-manager
 
-## Features
+## Choose how to use it
 
-- Update your Naukri resume headline.
-- Upload a resume to your Naukri profile.
-- Store, list, and switch between PDF resumes.
-- Schedule updates at randomized times within configured windows.
-- Receive Discord notifications through a webhook.
-- Manage updates and resumes using an optional Discord bot.
-- Run manually or through a self-hosted GitHub Actions runner.
+| Option                          | What it does                                                       | Required?                    |
+| ------------------------------- | ------------------------------------------------------------------ | ---------------------------- |
+| Node.js updater                 | Changes your Naukri headline or uploads a resume.                  | Yes                          |
+| Python scheduler and Linux cron | Runs updates at randomized times in configured windows.            | For unattended daily updates |
+| Discord webhook                 | Sends scheduler notifications to a Discord channel.                | No                           |
+| Discord bot                     | Provides private slash commands for updates and resume management. | No                           |
+| GitHub Action                   | Runs the updater from a workflow instead of the VM scheduler.      | Alternative                  |
 
-## How it works
+You can use the scheduler without Discord. The webhook and bot are separate:
+the webhook only sends notifications; the bot provides remote controls.
 
-The Python scheduler generates a daily schedule and installs update jobs into the Linux user's crontab. At each scheduled time, it invokes the Node.js updater. The updater performs the selected operation using the configured Naukri credentials.
+## Follow the setup guide
 
-The optional Discord webhook sends notifications. The optional Discord bot provides remote controls through slash commands.
+1. [Create or choose a Linux VM](01.-Oracle-Cloud-VM-Setup). If you already
+   have a Linux VM, skip the Oracle Cloud account and VM-creation steps.
+2. [Install and configure the project](02.-Install-and-Configure).
+3. [Configure and install the daily schedule](03.-Scheduler-and-Configuration).
+4. Optional: [Set up Discord notifications or the bot](04.-Discord-Setup-and-Commands).
+5. [Operate and update the installation](05.-Operations-and-Updates).
+6. Use [Security and Troubleshooting](06.-Security-and-Troubleshooting) when
+   securing the server or diagnosing a problem.
 
-## Deployment
+For the GitHub Action alternative or a component overview, see
+[Architecture and GitHub Action](07.-Architecture-and-GitHub-Action).
 
-The recommended deployment is an Ubuntu VM in Oracle Cloud.
+## What you need
 
-1. [Create an Oracle Cloud VM](Oracle-Cloud-VM)
-2. [Install and configure the project](Install-and-Configure)
-3. [Configure the scheduler](Scheduler-and-Configuration)
-4. [Set up Discord](Discord-Setup-and-Commands)
-5. [Operate and update the deployment](Operations-and-Updates)
-6. [Secure the installation and troubleshoot issues](Security-and-Troubleshooting)
+- A Linux VM with internet access. The steps use Ubuntu; Oracle Cloud is only
+  the provider shown in the VM walkthrough.
+- Node.js 24 or later, npm, Yarn Classic, Python 3 with `venv`, Git, and Bash.
+- Your Naukri login email, password, and profile ID.
+- A PDF file for resume-upload operations.
+- Linux `cron`/`crontab` for unattended scheduled updates. A systemd service is
+  used if you want the Discord bot to keep running in the background.
 
-## Requirements and limitations
+The setup script can create `.env` and prompt for values, or you can create and
+edit the file yourself. Do not share or commit it.
 
-- Ubuntu Linux VM with internet access.
-- Node.js 24 or later, npm, Yarn, Python 3, and Git.
-- Naukri login email, password, and profile ID.
-- A PDF resume for resume-upload operations.
-- Discord is optional.
+## Limitations and safety
 
-The current implementation does not support Naukri accounts that require 2FA/MFA for the automated login flow. Review Naukri's terms and security requirements before using automation.
+The current automated login flow does not support Naukri accounts that require
+2FA/MFA. Review Naukri's terms and security requirements before using
+automation. GitHub-hosted runners may not be able to reach Naukri reliably; a
+self-hosted VM or runner in a suitable region may be needed.
 
-Oracle Cloud offers eligible Free Tier resources, subject to account eligibility, regional capacity, and current limits. Free Tier availability is not guaranteed for every shape or region.
+Oracle Cloud may offer eligible Free Tier resources, depending on account
+eligibility, regional capacity, and current limits. Check the current cost and
+eligibility in the Oracle Console; availability is not guaranteed.
 
-## Security
-
-Keep `.env`, private SSH keys, Naukri credentials, Discord bot tokens, webhook URLs, and personal resumes private. Never commit them to GitHub.
-
-## Other documentation
-
-- [Architecture and GitHub Action](Architecture-and-GitHub-Action)
-- [Security and Troubleshooting](Security-and-Troubleshooting)
+Keep `.env`, private SSH keys, Naukri credentials, Discord tokens, webhook URLs,
+and personal resumes private. Never commit them to GitHub.
