@@ -36,7 +36,7 @@ For the GitHub Action alternative or a component overview, see
 
 - A Linux VM with internet access. The steps use Ubuntu; Oracle Cloud is only
   the provider shown in the VM walkthrough.
-- Node.js 24 or later, npm, Yarn Classic, Python 3 with `venv`, Git, and Bash.
+- Node.js 24 or later, npm, Python 3 with `venv`, Git, and Bash.
 - Your Naukri login email, password, and profile ID.
 - A PDF file for resume-upload operations.
 - Linux `cron`/`crontab` for unattended scheduled updates. A systemd service is
